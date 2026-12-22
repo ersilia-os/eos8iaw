@@ -2,14 +2,14 @@ Identifier: eos8iaw
 Slug: mtb-mic-targets
 Status: In progress
 Title: Mtb MIC and Target Activity
-Description: Predicts whole-cell potency against Mycobacterium tuberculosis and
-  the probability of activity, below a 10 uM cutoff, on eight of its proteins (DNA
-  gyrase, DprE1, DXR, InhA, MptpA, MptpB, PknB and TMPK). Mtb-MTAP blends a multitask
-  graph attention network with random forest or XGBoost models; Ersilia averages the
-  five released folds. Training used about 22000 MIC values and 3300 target labels
-  from ChEMBL, PubChem, BindingDB and the literature. Accuracy falls on new scaffolds
-  and on recent external compounds (R2 0.43). Data for MptpA and DXR are scarce. No
-  prediction was tested in the lab.
+Description: Predicts whole-cell potency against Mycobacterium tuberculosis and 
+  the probability of activity, below a 10 uM cutoff, on eight of its proteins 
+  (DNA gyrase, DprE1, DXR, InhA, MptpA, MptpB, PknB and TMPK). Mtb-MTAP blends a
+  multitask graph attention network with random forest or XGBoost models; 
+  Ersilia averages the five released folds. Training used about 22000 MIC values
+  and 3300 target labels from ChEMBL, PubChem, BindingDB and the literature. 
+  Accuracy falls on new scaffolds and on recent external compounds (R2 0.43). 
+  Data for MptpA and DXR are scarce. No prediction was tested in the lab.
 Deployment:
   - Local
 Source: Local
@@ -24,8 +24,8 @@ Output:
   - Value
 Output Dimension: 9
 Output Consistency: Fixed
-Interpretation: Predicted pMIC (-log10 molar) against M. tuberculosis, and probabilities
-  of activity below 10 uM on eight mycobacterial targets.
+Interpretation: Predicted pMIC (-log10 molar) against M. tuberculosis, and 
+  probabilities of activity below 10 uM on eight mycobacterial targets.
 Tag:
   - Antimicrobial activity
   - ChEMBL
@@ -39,3 +39,4 @@ Publication: https://doi.org/10.1021/acs.jcim.6c02906
 Source Code: https://github.com/YunTang789/Mtb-MTAP-model-code
 License: None
 Contributor: TiagoJanela
+Incorporation Date: '2026-12-22'
