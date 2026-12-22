@@ -128,3 +128,10 @@ dmypy.json
 # Pyre type checker
 .pyre/
 /data.h5
+
+#eosvc managed
+model/framework/fit/*
+model/checkpoints/*
+
+# eosvc local bookkeeping (access policy lock)
+.eosvc/

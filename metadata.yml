@@ -2,44 +2,38 @@ Identifier: eos8iaw
 Slug: mtb-mic-targets
 Status: In progress
 Title: Mtb MIC and Target Activity
-Description: Predicts whole-cell potency against Mycobacterium tuberculosis, as 
-  pMIC, together with the probability of activity on eight tuberculosis targets 
-  (DNA gyrase, DprE1, DXR, InhA, MptpA, MptpB, PknB and TMPK) at a 10 uM cutoff.
-  Mtb-MTAP blends a multitask graph attention network with random forest and 
-  XGBoost models, trained on 21, 999 MIC values and 3, 399 target labels from 
-  public sources. Accuracy drops on new scaffolds and on an external set of 173 
-  recent compounds (R2 0.43), and the MptpA and DXR predictions rest on small 
-  datasets.
+Description: Predicts whole-cell potency against Mycobacterium tuberculosis and
+  the probability of activity, below a 10 uM cutoff, on eight of its proteins (DNA
+  gyrase, DprE1, DXR, InhA, MptpA, MptpB, PknB and TMPK). Mtb-MTAP blends a multitask
+  graph attention network with random forest or XGBoost models; Ersilia averages the
+  five released folds. Training used about 22000 MIC values and 3300 target labels
+  from ChEMBL, PubChem, BindingDB and the literature. Accuracy falls on new scaffolds
+  and on recent external compounds (R2 0.43). Data for MptpA and DXR are scarce. No
+  prediction was tested in the lab.
 Deployment:
   - Local
-  - Online
-Source: Local, Online
-Source Type: Internal, Replicated, External
-Task: Annotation, Representation, Sampling
-Subtask: Property calculation or prediction, Activity prediction, Featurization,
-  Projection, Similarity search, Generation
+Source: Local
+Source Type: External
+Task: Annotation
+Subtask: Activity prediction
 Input:
   - Compound
 Input Dimension: 1
 Output:
-  - Value
   - Score
-  - Compound
-  - Text
-Output Dimension: 1
-Output Consistency: Fixed, Variable
-Interpretation: The output of this template model should be interpreted like 
-  this.
+  - Value
+Output Dimension: 9
+Output Consistency: Fixed
+Interpretation: Predicted pMIC (-log10 molar) against M. tuberculosis, and probabilities
+  of activity below 10 uM on eight mycobacterial targets.
 Tag:
   - Antimicrobial activity
   - ChEMBL
 Biomedical Area:
-  - Biomedical Area 1
-  - Biomedical Area 2
+  - Tuberculosis
 Target Organism:
-  - Target Organism 1
-  - Target Organism 2
-Publication Type: Peer reviewed, Preprint, Other
+  - Mycobacterium tuberculosis
+Publication Type: Peer reviewed
 Publication Year: 2026
 Publication: https://doi.org/10.1021/acs.jcim.6c02906
 Source Code: https://github.com/YunTang789/Mtb-MTAP-model-code

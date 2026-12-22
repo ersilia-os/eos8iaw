@@ -1,1 +1,10 @@
 name,type,direction,description
+pmic,float,high,Predicted whole-cell pMIC (-log10 of the molar MIC) against Mycobacterium tuberculosis
+dxr_proba,float,high,Probability of activity below 10 uM against M. tuberculosis DXR (1-deoxy-D-xylulose 5-phosphate reductoisomerase)
+dna_gyrase_proba,float,high,Probability of activity below 10 uM against M. tuberculosis DNA gyrase
+inha_proba,float,high,Probability of activity below 10 uM against M. tuberculosis InhA (enoyl-ACP reductase)
+mptpa_proba,float,high,Probability of activity below 10 uM against M. tuberculosis MptpA (protein tyrosine phosphatase A)
+mptpb_proba,float,high,Probability of activity below 10 uM against M. tuberculosis MptpB (protein tyrosine phosphatase B)
+pknb_proba,float,high,Probability of activity below 10 uM against M. tuberculosis PknB (serine/threonine protein kinase B)
+tmpk_proba,float,high,Probability of activity below 10 uM against M. tuberculosis TMPK (thymidylate kinase)
+dpre1_proba,float,high,Probability of activity below 10 uM against M. tuberculosis DprE1 (decaprenylphosphoryl-beta-D-ribose oxidase)
