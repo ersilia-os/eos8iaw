@@ -1,7 +1,7 @@
 Identifier: eos8iaw
 Slug: mtb-mic-targets
 Status: Ready
-Title: Mtb MIC and Target Activity
+Title: Mtb-MTAP MIC and Target Activity
 Description: Predicts whole-cell potency against Mycobacterium tuberculosis and 
   the probability of activity, below a 10 uM cutoff, on eight of its proteins 
   (DNA gyrase, DprE1, DXR, InhA, MptpA, MptpB, PknB and TMPK). Mtb-MTAP blends a
