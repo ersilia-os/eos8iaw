@@ -1,6 +1,6 @@
 Identifier: eos8iaw
 Slug: mtb-mic-targets
-Status: In progress
+Status: Ready
 Title: Mtb MIC and Target Activity
 Description: Predicts whole-cell potency against Mycobacterium tuberculosis and 
   the probability of activity, below a 10 uM cutoff, on eight of its proteins 
@@ -40,6 +40,17 @@ Source Code: https://github.com/YunTang789/Mtb-MTAP-model-code
 License: None
 Contributor: TiagoJanela
 Incorporation Date: '2026-12-22'
+Last Packaging Date: '2026-12-22'
 S3: https://ersilia-models-zipped.s3.eu-central-1.amazonaws.com/eos8iaw.zip
+DockerHub: https://hub.docker.com/r/ersiliaos/eos8iaw
+Docker Architecture:
+  - AMD64
+  - ARM64
 Model Size: 2170.0
 Environment Size: 2193.0
+Image Size: 1964.15
+Computational Performance 1: 30.4
+Computational Performance 2: 20.12
+Computational Performance 3: 21.62
+Computational Performance 4: 41.37
+Computational Performance 5: 127.02
