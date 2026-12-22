@@ -1,56 +1,84 @@
-# Ersilia Model Template
+# Mtb MIC and Target Activity
 
-This document contains the instructions to incorporate a model. Please follow along to bring your model into the [Ersilia Model Hub](https://github.com/ersilia-os/ersilia). After successful incorporation of the model, this README file will be **automatically updated** to reflect model specific details.
+Predicts whole-cell potency against Mycobacterium tuberculosis and the probability of activity, below a 10 uM cutoff, on eight of its proteins (DNA gyrase, DprE1, DXR, InhA, MptpA, MptpB, PknB and TMPK). Mtb-MTAP blends a multitask graph attention network with random forest or XGBoost models; Ersilia averages the five released folds. Training used about 22000 MIC values and 3300 target labels from ChEMBL, PubChem, BindingDB and the literature. Accuracy falls on new scaffolds and on recent external compounds (R2 0.43). Data for MptpA and DXR are scarce. No prediction was tested in the lab.
 
-Further information about model incorporation can be found in our [Documentation](https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/model-contribution/).
+This model was incorporated on 2026-12-22.
 
-## Template Structure
+## Information
+### Identifiers
+- **Ersilia Identifier:** `eos8iaw`
+- **Slug:** `mtb-mic-targets`
 
-The model template is organized in two parts, i.e. the (a) model code and parameters, and (b) the metadata and installation instructions
+### Domain
+- **Task:** `Annotation`
+- **Subtask:** `Activity prediction`
+- **Biomedical Area:** `Tuberculosis`
+- **Target Organism:** `Mycobacterium tuberculosis`
+- **Tags:** `Antimicrobial activity`, `ChEMBL`
 
-### The Model Folder
+### Input
+- **Input:** `Compound`
+- **Input Dimension:** `1`
 
-Generally, two important pieces make up a model that goes into the Ersilia Model Hub: (a) the model checkpoints and (b) the code to load those checkpoints and make predictions with that model (framework). With that in mind, the model folder is organised as follows:
+### Output
+- **Output Dimension:** `9`
+- **Output Consistency:** `Fixed`
+- **Interpretation:** Predicted pMIC (-log10 molar) against M. tuberculosis, and probabilities of activity below 10 uM on eight mycobacterial targets.
 
-- `model/checkpoints` contains checkpoint files required by the model. This directory is optional.
-- `model/framework` contains the driver code to load the model and run inferences from it. There are two files of interest here: `code/main.py`, and `run.sh`. The `code/main.py` file contains the code to load the model and run it, and can refer to other files and packages contained within the `code` directory. It is split into two functions: `load_tool()`, which does the slow, one-time setup (imports, checkpoints, building the model) and returns the loaded model, and `run_tool(model, input_file, output_file)`, which processes one batch. Keep the `if __name__ == "__main__":` block that calls `run_tool(load_tool(), sys.argv[1], sys.argv[2])`, so that `run.sh` keeps working. With the default `run.sh`, Ersilia can keep the model loaded between batches. The `run.sh` serves two purposes, it runs the code in the `main.py` file and also tells Ersilia that this model server will have a `run` API. The `run.sh` file is mandatory while the `code/main.py` is optional.
-- `model/framework/examples` contains an example input file (should have three smiles under the header smiles, this file can be generated with the `ersilia example` command) and the output of running the `run.sh` on the example inputs. Both `run_input.csv` and `run_output.csv` are mandatory.
-- `model/framework/columns` contains a template of the expected output columns, indicating their name, type (float, integer or string), direction (high, low, or empty) and a short one-sentence description. For more rules on how to fill in this file, check our [documentation](https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/model-contribution/model-template). The `run_columns.csv` file is mandatory.
+Below are the **Output Columns** of the model:
+| Name | Type | Direction | Description |
+|------|------|-----------|-------------|
+| pmic | float | high | Predicted whole-cell pMIC (-log10 of the molar MIC) against Mycobacterium tuberculosis |
+| dxr_proba | float | high | Probability of activity below 10 uM against M. tuberculosis DXR (1-deoxy-D-xylulose 5-phosphate reductoisomerase) |
+| dna_gyrase_proba | float | high | Probability of activity below 10 uM against M. tuberculosis DNA gyrase |
+| inha_proba | float | high | Probability of activity below 10 uM against M. tuberculosis InhA (enoyl-ACP reductase) |
+| mptpa_proba | float | high | Probability of activity below 10 uM against M. tuberculosis MptpA (protein tyrosine phosphatase A) |
+| mptpb_proba | float | high | Probability of activity below 10 uM against M. tuberculosis MptpB (protein tyrosine phosphatase B) |
+| pknb_proba | float | high | Probability of activity below 10 uM against M. tuberculosis PknB (serine/threonine protein kinase B) |
+| tmpk_proba | float | high | Probability of activity below 10 uM against M. tuberculosis TMPK (thymidylate kinase) |
+| dpre1_proba | float | high | Probability of activity below 10 uM against M. tuberculosis DprE1 (decaprenylphosphoryl-beta-D-ribose oxidase) |
 
-### Metadata, Installation, and Other Templated Files
 
-In addition to adding the model checkpoints, the code for running them and the example and columns file, you'll need to edit the following:
+### Source and Deployment
+- **Source:** `Local`
+- **Source Type:** `External`
 
-#### Model Dependencies
+### Resource Consumption
 
-Use the `install.yml` file to specify all the necessary dependencies required by the model to successfully run. This dependency configuration file has two top level keys:
 
-- The `python` field expects a string value denoting a python version (e.g. `"3.12"`)
-- The `commands` field expects a list of values, each of which is a list on its own, denoting the dependencies required by the model. Currently, `pip` and `conda` dependencies are supported using this syntax. 
-    - `pip` dependencies are expected to be one of the following lists:
-        -  Versioned dependency: three element lists in the format `["pip", "library", "version"]`
-        - Versioned dependency with additional flags: five element lists in the format `["pip", "library", "version", "--index-url", "URL"]`
-        - VCS-based dependency: four element lists in the format `['pip', 'URL']`. E.g `["pip", "git+https://github.com/bp-kelley/descriptastorus.git@9a190343bcd3cfd35142d378d952613bcac40797"]`.
-    - `conda` dependencies are expected to be four element lists in the format `["conda", "library", "version", "channel"]`, where channel is the conda channel to install the required library.
-    - For other `bash` commands, simply specify them as a oneliner string.
+### References
+- **Source Code**: [https://github.com/YunTang789/Mtb-MTAP-model-code](https://github.com/YunTang789/Mtb-MTAP-model-code)
+- **Publication**: [https://doi.org/10.1021/acs.jcim.6c02906](https://doi.org/10.1021/acs.jcim.6c02906)
+- **Publication Type:** `Peer reviewed`
+- **Publication Year:** `2026`
+- **Ersilia Contributor:** [TiagoJanela](https://github.com/TiagoJanela)
 
-The installation parser will raise an exception if dependencies are not specified in the aforementioned format.
+### License
+This package is licensed under a [GPL-3.0](https://github.com/ersilia-os/ersilia/blob/master/LICENSE) license. The model contained within this package is licensed under a [None](LICENSE) license.
 
-#### Model Metadata
+**Notice**: Ersilia grants access to models _as is_, directly from the original authors, please refer to the original code repository and/or publication if you use the model in your research.
 
-Model metadata should be specified within `metadata.yml`. A detailed explanation of what the metadata fields correspond to can be found [here](https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/model-contribution/model-template). Note that some fields will be automatically updated upon model incorporation in Ersilia.
 
-#### Other Relevant Files
+## Use
+To use this model locally, you need to have the [Ersilia CLI](https://github.com/ersilia-os/ersilia) installed.
+The model can be **fetched** using the following command:
+```bash
+# fetch model from the Ersilia Model Hub
+ersilia fetch eos8iaw
+```
+Then, you can **serve**, **run** and **close** the model as follows:
+```bash
+# serve the model
+ersilia serve eos8iaw
+# generate an example file
+ersilia example -n 3 -f my_input.csv
+# run the model
+ersilia run -i my_input.csv -o my_output.csv
+# close the model
+ersilia close
+```
 
-- The `.dockerignore` file can be used to specify which files and folders should not be included in the eventual Docker image. By default, the `.git` folder is ignored. Other files to be ignored could include training data of the model, which is stored in S3 with eosvc but is not needed to run the model image. This is devised to reduce the final size of the images.
-
-- As you work with the model, use the `.gitignore` file appropriately to ensure that only relevant files are included in the model repository.
-
-- As mentioned above, the `README.md` file **should not be modified**. It will automatically be updated when the model is incorporated in the Ersilia Model Hub.
-
-## Tracking and Workflows
-
-- Weights the model loads go in `model/checkpoints/`. The folder is committed to git if every file is under 100 MiB; if any file is 100 MiB or larger, the whole folder is gitignored and persisted with the [EOSVC](https://github.com/ersilia-os/eosvc) tool, declared in an `access.json` file (public by default).
-- `model/framework/fit/` is persisted with EOSVC as soon as it holds training code or data, whatever its size. A model without a training step keeps the empty template skeleton in git.
-- Git LFS is not used, and models do not download weights at run time. See [Checkpoints and storage](https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/model-contribution/model-template#checkpoints-and-storage) in the Ersilia Book.
-- Models are not ready until they pass all GitHub Actions workflows.
+## About Ersilia
+The [Ersilia Open Source Initiative](https://ersilia.io) is a tech non-profit organization fueling sustainable research in the Global South.
+Please [cite](https://github.com/ersilia-os/ersilia/blob/master/CITATION.cff) the Ersilia Model Hub if you've found this model to be useful. Always [let us know](https://github.com/ersilia-os/ersilia/issues) if you experience any issues while trying to run it.
+If you want to contribute to our mission, consider [donating](https://www.ersilia.io/donate) to Ersilia!
