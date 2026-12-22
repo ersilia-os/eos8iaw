@@ -1,4 +1,4 @@
-# Mtb MIC and Target Activity
+# Mtb-MTAP MIC and Target Activity
 
 Predicts whole-cell potency against Mycobacterium tuberculosis and the probability of activity, below a 10 uM cutoff, on eight of its proteins (DNA gyrase, DprE1, DXR, InhA, MptpA, MptpB, PknB and TMPK). Mtb-MTAP blends a multitask graph attention network with random forest or XGBoost models; Ersilia averages the five released folds. Training used about 22000 MIC values and 3300 target labels from ChEMBL, PubChem, BindingDB and the literature. Accuracy falls on new scaffolds and on recent external compounds (R2 0.43). Data for MptpA and DXR are scarce. No prediction was tested in the lab.
 
